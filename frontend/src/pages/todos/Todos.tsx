@@ -1,7 +1,20 @@
-import { TaskCard, useTasks } from '@entities/task';
+import { useState } from 'react';
+
+import { TaskList } from '@widgets/task-list';
+
+import { useAuth } from '@features/auth';
+
+import { ConfirmDialog } from '@shared/ui';
 
 export const TodosPage = () => {
-  const { data: tasks, isLoading, isError, error } = useTasks();
+  const { user, logout } = useAuth();
+
+  const [isLogoutOpen, setIsLogoutOpen] = useState(false);
+
+  const handleLogoutConfirm = () => {
+    logout();
+    setIsLogoutOpen(false);
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -9,31 +22,32 @@ export const TodosPage = () => {
         <div className="mx-auto flex max-w-3xl items-center justify-between">
           <h1 className="text-xl font-bold text-gray-900">Мои задачи</h1>
           <div className="flex items-center gap-4">
-            {/* <span className="text-sm text-gray-600">{user?.name ?? user?.email}</span>
-            <button onClick={logout} className="text-sm text-red-600 hover:underline">
+            <span className="text-sm text-gray-600">{user?.name ?? user?.email}</span>
+            <button
+              type="button"
+              onClick={() => setIsLogoutOpen(true)}
+              className="text-sm text-red-600 hover:underline cursor-pointer"
+            >
               Выйти
-            </button> */}
+            </button>
           </div>
         </div>
       </header>
 
       <main className="mx-auto max-w-3xl space-y-3 px-6 py-8">
-        {isLoading && <p className="text-gray-500">Загрузка...</p>}
-
-        {isError && (
-          <p className="text-red-600">
-            Ошибка: {(error as { message?: string })?.message ?? 'неизвестная'}
-          </p>
-        )}
-
-        {tasks && tasks.length === 0 && (
-          <p className="text-center text-gray-500">Пока нет задач. Создай первую!</p>
-        )}
-
-        {tasks?.map((task) => (
-          <TaskCard key={task.id} task={task} />
-        ))}
+        <TaskList />
       </main>
+
+      <ConfirmDialog
+        isOpen={isLogoutOpen}
+        title="Выйти из аккаунта?"
+        message="Вы сможете войти снова в любой момент. Данные задач сохранятся."
+        confirmLabel="Выйти"
+        cancelLabel="Отмена"
+        variant="danger"
+        onConfirm={handleLogoutConfirm}
+        onCancel={() => setIsLogoutOpen(false)}
+      />
     </div>
   );
 };

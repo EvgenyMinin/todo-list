@@ -17,3 +17,10 @@ export interface Task {
 export interface FindTasksQuery {
   status?: ETaskStatus;
 }
+
+export type FilterValue = ETaskStatus | 'ALL';
+
+export type FilterOption = {
+  value: FilterValue;
+  label: string;
+};
