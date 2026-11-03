@@ -8,7 +8,7 @@
   "type": "module",
   "scripts": {
     "dev": "npm run prisma:generate && npm run start:dev",
-    "prisma:generate": "rimraf src/generated/prisma && prisma generate",
+    "prisma:generate": "rm -rf src/generated/prisma && prisma generate",
     "prisma:format": "prisma format",
     "prisma:validate": "prisma validate",
     "prisma:studio": "prisma studio",

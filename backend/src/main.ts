@@ -16,6 +16,11 @@ async function bootstrap() {
 
   app.enableShutdownHooks(); // важно для корректного $disconnect в Prisma
 
+  app.enableCors({
+    origin: 'http://localhost:5173',
+    credentials: true,
+  });
+
   await app.listen(process.env.PORT ?? 3000);
 }
 await bootstrap();
