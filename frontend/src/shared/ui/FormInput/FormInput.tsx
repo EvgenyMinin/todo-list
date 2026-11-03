@@ -3,7 +3,7 @@ import { useController, type Control, type FieldValues, type Path } from 'react-
 interface FormInputProps<T extends FieldValues> {
   name: Path<T>;
   control: Control<T>;
-  label: string;
+  label?: string;
   type?: 'text' | 'email' | 'password';
   autoComplete?: string;
   placeholder?: string;
@@ -24,9 +24,11 @@ export const FormInput = <T extends FieldValues>({
 
   return (
     <div>
-      <label htmlFor={name} className="block text-sm font-medium text-gray-700">
-        {label}
-      </label>
+      {label && (
+        <label htmlFor={name} className="block text-sm font-medium text-gray-700">
+          {label}
+        </label>
+      )}
       <input
         id={name}
         type={type}
